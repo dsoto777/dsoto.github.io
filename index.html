@@ -3,84 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Primera Web</title>
+    <title>DS Systems | Servicios IT</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
 
-        header {
-            background: #222;
-            color: white;
-            padding: 20px;
-            text-align: center;
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#0f172a;
+            color:white;
+            line-height:1.6;
         }
 
-        nav {
-            background: #444;
-            padding: 10px;
-            text-align: center;
+        header{
+            background:linear-gradient(135deg,#0f172a,#1e293b);
+            padding:20px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:sticky;
+            top:0;
+            z-index:100;
+            border-bottom:1px solid rgba(255,255,255,0.1);
         }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
+        .logo{
+            font-size:28px;
+            font-weight:700;
+            color:#38bdf8;
         }
 
-        main {
-            padding: 40px;
-            text-align: center;
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            transition:0.3s;
         }
 
-        .boton {
-            display: inline-block;
-            padding: 12px 20px;
-            background: #0077ff;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            margin-top: 20px;
+        nav a:hover{
+            color:#38bdf8;
         }
 
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            margin-top: 40px;
+        .hero{
+            min-height:90vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding:0 8%;
+            background:
+            linear-gradient(rgba(15,23,42,0.85),rgba(15,23,42,0.9)),
+            url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1400&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
         }
+
+        .hero-content{
+            max-width:850px;
+        }
+
+        .hero h1{
+            font-size:60px;
+            margin-bottom:20px;
+            line-height:1.1;
+        }
+
+        .hero h1 span{
+            color:#38bdf8;
+        }
+
+        .hero p{
+            font-size:20px;
+            color:#cbd5e1;
+            margin-bottom:35px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:15px 35px;
+            background:#38bdf8;
+            color:#0f172a;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:translateY(-3px);
+            background:#0ea5e9;
+        }
+
+        section{
+            padding:90px 8%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        .section-title p{
+            color:#94a3b8;
+        }
+
+        .services{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:35px;
+            border-radius:18px;
+            transition:0.3s;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            border-color:#38bdf8;
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#38bdf8;
+        }
+
+        .about{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .about img{
+            width:100%;
+            border-radius:20px;
+        }
+
+        .about-text h2{
+            font-size:42px;
+            margin-bottom:20px;
+        }
+
+        .about-text p{
+            color:#cbd5e1;
+            margin-bottom:15px;
+        }
+
+        .contact{
+            text-align:center;
+            background:#111827;
+            border-top:1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact h2{
+            font-size:40px;
+            margin-bottom:20px;
+        }
+
+        .contact p{
+            color:#cbd5e1;
+            margin-bottom:30px;
+        }
+
+        footer{
+            text-align:center;
+            padding:25px;
+            background:#020617;
+            color:#94a3b8;
+        }
+
+        @media(max-width:900px){
+
+            .hero h1{
+                font-size:42px;
+            }
+
+            .about{
+                grid-template-columns:1fr;
+            }
+
+            header{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            nav{
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            nav a{
+                margin:10px;
+            }
+
+        }
+
     </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>Mi Página Web</h1>
-        <p>Publicada gratis con GitHub Pages</p>
-    </header>
+<header>
+
+    <div class="logo">DS Systems</div>
 
     <nav>
-        <a href="#">Inicio</a>
-        <a href="#">Servicios</a>
-        <a href="#">Contacto</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
     </nav>
 
-    <main>
-        <h2>Bienvenido</h2>
-        <p>Esta es mi primera página web en GitHub.</p>
+</header>
 
-        <a class="boton" href="https://github.com" target="_blank">
-            Ir a GitHub
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Soluciones <span>IT Profesionales</span>
+            para Empresas
+        </h1>
+
+        <p>
+            Infraestructura, Oracle DBA, servidores Linux,
+            automatización, cloud y soporte especializado.
+        </p>
+
+        <a href="#contacto" class="btn">
+            Solicitar Presupuesto
         </a>
-    </main>
 
-    <footer>
-        © 2026 - Mi sitio web
-    </footer>
+    </div>
+
+</section>
+
+<section id="servicios">
+
+    <div class="section-title">
+        <h2>Servicios</h2>
+        <p>Soluciones tecnológicas adaptadas a cada cliente</p>
+    </div>
+
+    <div class="services">
+
+        <div class="card">
+            <h3>Oracle DBA</h3>
+            <p>
+                Administración, tuning, backup RMAN,
+                Data Guard, RAC, upgrades y troubleshooting.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Linux Servers</h3>
+            <p>
+                Implementación y administración de servidores Linux,
+                hardening, monitoreo y automatización.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Cloud & Virtualización</h3>
+            <p>
+                AWS, Docker, virtualización y despliegues
+                modernos para entornos productivos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Automatización</h3>
+            <p>
+                Scripts Bash/Python, integraciones,
+                monitoreo y automatización de tareas críticas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Seguridad</h3>
+            <p>
+                Auditoría, hardening, backups,
+                control de accesos y buenas prácticas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Soporte IT</h3>
+            <p>
+                Soporte remoto, resolución de incidentes,
+                mantenimiento y consultoría tecnológica.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="nosotros">
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="about-text">
+
+            <h2>Experiencia y Tecnología</h2>
+
+            <p>
+                Brindamos soluciones profesionales en infraestructura,
+                bases de datos Oracle y administración de sistemas.
+            </p>
+
+            <p>
+                Nuestro objetivo es mejorar la estabilidad,
+                seguridad y rendimiento de los entornos IT
+                de empresas y profesionales.
+            </p>
+
+            <a href="#contacto" class="btn">
+                Contactar
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contacto" class="contact">
+
+    <h2>Contacto</h2>
+
+    <p>
+        ¿Necesitás soporte o consultoría IT?
+        Podemos ayudarte.
+    </p>
+
+    <a class="btn" href="mailto:tuemail@empresa.com">
+        Enviar Email
+    </a>
+
+</section>
+
+<footer>
+    © 2026 DS Systems - Servicios IT Profesionales
+</footer>
 
 </body>
 </html>
